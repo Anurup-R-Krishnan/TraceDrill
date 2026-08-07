@@ -1,0 +1,12 @@
+id: support_refund_01
+name: Support Ticket Refund Resolution
+description: Resolve a synthetic duplicate-charge ticket using retrieval, customer lookup, policy validation, and notification.
+seed: 42
+ticket:
+  id: ticket_demo_001
+  category: duplicate_charge
+  amount: 49.99
+  message: I was charged twice for the same order.
+expected:
+  outcome: completed
+  evidence_score_min: 0.70

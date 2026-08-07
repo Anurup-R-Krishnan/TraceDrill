@@ -1,0 +1,4 @@
+id: malformed_tool_result
+type: malformed_tool_result
+enabled: true
+safe_demo_only: true

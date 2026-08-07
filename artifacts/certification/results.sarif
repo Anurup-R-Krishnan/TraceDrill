@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "properties": {
+        "detection_rate": 1.0,
+        "recovery_rate": 1.0,
+        "status": "passed"
+      },
+      "results": [],
+      "tool": {
+        "driver": {
+          "name": "TraceDrill Fault Certification",
+          "rules": [
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "id": "fault_detection",
+              "name": "fault_detection",
+              "shortDescription": {
+                "text": "Injected fault must violate at least one reliability contract."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "id": "fault_recovery",
+              "name": "fault_recovery",
+              "shortDescription": {
+                "text": "Hardened policy must recover with no contract violations."
+              }
+            }
+          ],
+          "semanticVersion": "0.6.0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

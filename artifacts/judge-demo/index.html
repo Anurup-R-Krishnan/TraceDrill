@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TraceDrill Judge Evidence</title>
+<style>
+:root{--navy:#0b1f3a;--blue:#2563eb;--teal:#0f9d88;--line:#dbe4ef;--muted:#64748b;--bg:#f5f8fc;--danger:#b42318;--success:#137a55}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:#24344c;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:24px 5vw;display:flex;justify-content:space-between;gap:24px;align-items:center}
+header strong{font-size:22px;color:var(--navy)} header span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+main{width:min(1180px,92vw);margin:36px auto 70px} .hero{background:linear-gradient(120deg,#0b1f3a,#173b67);color:#fff;border-radius:18px;padding:40px;margin-bottom:24px}
+.hero h1{font-size:42px;line-height:1.08;margin:8px 0 14px} .hero p{max-width:780px;color:#dce8f7;line-height:1.7}
+.badges{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px} .badge{padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.12);font-size:11px;font-weight:800}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;margin-top:18px} .section-title{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.section-title span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#eaf1ff;color:var(--blue);font-weight:900;font-size:11px} .section-title h2{font-size:18px;color:var(--navy);margin:0}
+.status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px} .status-card{border:1px solid var(--line);border-radius:12px;padding:17px} .status-card span{font-size:10px;text-transform:uppercase;color:var(--muted);font-weight:900} .status-card strong{display:block;margin-top:7px;font-size:18px;color:var(--navy)}
+.runs{display:grid;grid-template-columns:repeat(3,1fr);gap:13px} .run-card{position:relative;border:1px solid var(--line);border-radius:12px;padding:18px} .run-label{color:var(--blue);font-size:10px;text-transform:uppercase;font-weight:900} .run-card h3{font-family:monospace;font-size:12px;margin:8px 0 12px}
+.pill{display:inline-flex;padding:5px 9px;border-radius:999px;font-size:10px;text-transform:uppercase;font-weight:900} .pill-completed{background:#e7f7f0;color:var(--success)} .pill-failed{background:#ffedef;color:var(--danger)}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0} dl div{border:1px solid #edf1f6;border-radius:8px;padding:9px} dt{font-size:9px;text-transform:uppercase;color:var(--muted);font-weight:900} dd{margin:3px 0 0;font-size:11px;font-weight:800} .run-card p{font-size:12px;line-height:1.55;color:var(--muted)}
+.comparison{display:grid;grid-template-columns:repeat(4,1fr);gap:10px} .comparison div{border:1px solid var(--line);border-radius:10px;padding:14px} .comparison span{display:block;font-size:9px;text-transform:uppercase;color:var(--muted);font-weight:900} .comparison strong{display:block;font-size:21px;color:var(--navy);margin-top:5px}
+.evidence-status{border-left:4px solid #c37b00;padding:13px 16px;background:#fff9ed;margin-bottom:14px} .evidence-status.verified{border-color:var(--success);background:#edf9f4} .evidence-status p{margin:5px 0 0;color:var(--muted);line-height:1.55}
+table{width:100%;border-collapse:collapse;font-size:11px} th,td{text-align:left;border-bottom:1px solid var(--line);padding:11px;vertical-align:top} th{background:#f7f9fc;color:var(--muted);text-transform:uppercase;font-size:9px}
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:24px} a{color:var(--blue);font-weight:800;text-decoration:none}
+@media(max-width:850px){.runs,.status-grid,.comparison{grid-template-columns:1fr} .hero h1{font-size:34px}}
+</style>
+</head>
+<body>
+<header><div><strong>TraceDrill</strong><span>Deterministic AI-agent reliability evidence</span></div><div>Generated 2026-07-21T18:39:24.291040+00:00</div></header>
+<main>
+<section class="hero"><span>Agents of SigNoz · AI & Agent Observability</span><h1>Break the agent on purpose.<br>Prove the fix with telemetry.</h1><p>This evidence bundle captures the exact healthy baseline, controlled failure and fixed replay used in the judge demonstration. Local results are deterministic; SigNoz claims are separately marked as verified or pending.</p><div class="badges"><div class="badge">Seed 42</div><div class="badge">Fault tool_timeout</div><div class="badge">Gate passed</div><div class="badge">SigNoz pending</div></div></section>
+<section><div class="section-title"><span>01</span><h2>Evidence status</h2></div><div class="status-grid"><div class="status-card"><span>Deterministic gate</span><strong>Passed</strong></div><div class="status-card"><span>SigNoz trace + logs</span><strong>Not yet verified</strong></div><div class="status-card"><span>Submission state</span><strong>local_gate_passed_signoz_pending</strong></div></div></section>
+<section><div class="section-title"><span>02</span><h2>Baseline → fault → replay</h2></div><div class="runs">
+    <article class="run-card">
+      <div class="run-label">Healthy baseline</div>
+      <h3>run_932d742a3bc44985</h3>
+      <div class="pill pill-completed">completed</div>
+      <dl>
+        <div><dt>Policy</dt><dd>v1</dd></div>
+        <div><dt>Duration</dt><dd>64 ms</dd></div>
+        <div><dt>Attempts</dt><dd>1</dd></div>
+        <div><dt>Violations</dt><dd>None</dd></div>
+      </dl>
+      <p>Refund workflow completed for synthetic customer cust_demo_001; customer source=live_demo_tool.</p>
+      <small><a href="http://localhost:8080/trace/fc9405871dd880c209cd3441687cb82f">Open SigNoz trace</a></small>
+    </article>
+    
+    <article class="run-card">
+      <div class="run-label">Injected failure</div>
+      <h3>run_2e613958547f4f70</h3>
+      <div class="pill pill-failed">failed</div>
+      <dl>
+        <div><dt>Policy</dt><dd>v1</dd></div>
+        <div><dt>Duration</dt><dd>624 ms</dd></div>
+        <div><dt>Attempts</dt><dd>3</dd></div>
+        <div><dt>Violations</dt><dd>completion_success, tool_attempt_limit, run_latency</dd></div>
+      </dl>
+      <p>Workflow failed at a controlled boundary: TimeoutError.</p>
+      <small><a href="http://localhost:8080/trace/f7bfe701d2f75c9748c6975c68afc827">Open SigNoz trace</a></small>
+    </article>
+    
+    <article class="run-card">
+      <div class="run-label">Fixed replay</div>
+      <h3>run_f7a1cf226e7840a2</h3>
+      <div class="pill pill-completed">completed</div>
+      <dl>
+        <div><dt>Policy</dt><dd>v3</dd></div>
+        <div><dt>Duration</dt><dd>246 ms</dd></div>
+        <div><dt>Attempts</dt><dd>1</dd></div>
+        <div><dt>Violations</dt><dd>None</dd></div>
+      </dl>
+      <p>Refund workflow completed for synthetic customer cust_demo_001; customer source=cached_fallback.</p>
+      <small><a href="http://localhost:8080/trace/fe5594880e054d1069ba387f89aba3f4">Open SigNoz trace</a></small>
+    </article>
+    </div></section>
+<section><div class="section-title"><span>03</span><h2>Measured comparison</h2></div><div class="comparison"><div><span>Duration delta</span><strong>-378 ms</strong></div><div><span>Attempt delta</span><strong>-2</strong></div><div><span>Violation delta</span><strong>-3</strong></div><div><span>Recovery delta</span><strong>+1</strong></div></div></section>
+
+<footer>Live SigNoz verification requires matching trace and log evidence for the failed run.</footer>
+</main></body></html>

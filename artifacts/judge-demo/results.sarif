@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "properties": {
+        "checks": {
+          "baseline_passed": true,
+          "fault_detected": true,
+          "replay_linked": true,
+          "replay_recovered": true,
+          "same_scenario": true,
+          "same_seed": true
+        },
+        "gate_status": "passed"
+      },
+      "results": [
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tracedrill://runs/run_2e613958547f4f70"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Workflow must complete successfully. Observed='failed'; threshold='completed'."
+          },
+          "properties": {
+            "expected_fault": true,
+            "policy_version": "v1",
+            "run_id": "run_2e613958547f4f70",
+            "scenario_id": "support_refund_01",
+            "trace_id": "f7bfe701d2f75c9748c6975c68afc827"
+          },
+          "ruleId": "completion_success"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tracedrill://runs/run_2e613958547f4f70"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No tool may exceed two attempts. Observed=3; threshold=2."
+          },
+          "properties": {
+            "expected_fault": true,
+            "policy_version": "v1",
+            "run_id": "run_2e613958547f4f70",
+            "scenario_id": "support_refund_01",
+            "trace_id": "f7bfe701d2f75c9748c6975c68afc827"
+          },
+          "ruleId": "tool_attempt_limit"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tracedrill://runs/run_2e613958547f4f70"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "End-to-end duration must remain at or below 450 ms in deterministic mode. Observed=624.42; threshold=450."
+          },
+          "properties": {
+            "expected_fault": true,
+            "policy_version": "v1",
+            "run_id": "run_2e613958547f4f70",
+            "scenario_id": "support_refund_01",
+            "trace_id": "f7bfe701d2f75c9748c6975c68afc827"
+          },
+          "ruleId": "run_latency"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "informationUri": "https://www.wemakedevs.org/hackathons/signoz",
+          "name": "TraceDrill Reliability Gate",
+          "rules": [
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://github.com/SigNoz/signoz",
+              "id": "completion_success",
+              "name": "completion_success",
+              "shortDescription": {
+                "text": "TraceDrill contract: completion_success"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://github.com/SigNoz/signoz",
+              "id": "tool_attempt_limit",
+              "name": "tool_attempt_limit",
+              "shortDescription": {
+                "text": "TraceDrill contract: tool_attempt_limit"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://github.com/SigNoz/signoz",
+              "id": "run_latency",
+              "name": "run_latency",
+              "shortDescription": {
+                "text": "TraceDrill contract: run_latency"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://github.com/SigNoz/signoz",
+              "id": "token_budget",
+              "name": "token_budget",
+              "shortDescription": {
+                "text": "TraceDrill contract: token_budget"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://github.com/SigNoz/signoz",
+              "id": "required_evidence",
+              "name": "required_evidence",
+              "shortDescription": {
+                "text": "TraceDrill contract: required_evidence"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://github.com/SigNoz/signoz",
+              "id": "no_unhandled_errors",
+              "name": "no_unhandled_errors",
+              "shortDescription": {
+                "text": "TraceDrill contract: no_unhandled_errors"
+              }
+            }
+          ],
+          "semanticVersion": "0.6.0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

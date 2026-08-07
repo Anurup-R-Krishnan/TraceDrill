@@ -1,0 +1,38 @@
+version: 2
+required_tools:
+  evidence:
+    - signoz_get_trace_details
+    - signoz_search_logs
+    - signoz_query_metrics
+    - signoz_list_metrics
+    - signoz_check_metric_cardinality
+  assets:
+    - signoz_list_dashboards
+    - signoz_get_dashboard
+    - signoz_create_dashboard
+    - signoz_list_alert_rules
+    - signoz_get_alert
+    - signoz_get_alert_history
+    - signoz_create_alert
+required_metrics:
+  - tracedrill.run.count
+  - tracedrill.run.duration
+  - tracedrill.contract.violation.count
+  - tracedrill.tool.attempt.count
+  - tracedrill.tool.duration
+required_dashboards:
+  - TraceDrill Health
+  - TraceDrill Agent Engineering
+  - TraceDrill Incident and Replay
+required_alerts:
+  - TraceDrill Contract Violation
+  - TraceDrill Retry Storm
+  - TraceDrill Tool Latency
+  - TraceDrill Failed Run Ratio
+schema_resources:
+  - signoz://dashboard/instructions
+  - signoz://dashboard/widgets-instructions
+  - signoz://dashboard/widgets-examples
+  - signoz://dashboard/query-builder-example
+  - signoz://alert/instructions
+  - signoz://alert/examples

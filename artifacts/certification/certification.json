@@ -1,0 +1,2114 @@
+{
+  "baseline": {
+    "baseline_run_id": null,
+    "completed_at": "2026-07-21T18:39:20.196199Z",
+    "contracts": [
+      {
+        "explanation": "Workflow must complete successfully.",
+        "name": "completion_success",
+        "observed": "completed",
+        "passed": true,
+        "threshold": "completed"
+      },
+      {
+        "explanation": "No tool may exceed two attempts.",
+        "name": "tool_attempt_limit",
+        "observed": 1,
+        "passed": true,
+        "threshold": 2
+      },
+      {
+        "explanation": "End-to-end duration must remain at or below 450 ms in deterministic mode.",
+        "name": "run_latency",
+        "observed": 64.82,
+        "passed": true,
+        "threshold": 450
+      },
+      {
+        "explanation": "Total scripted token usage must remain inside the budget.",
+        "name": "token_budget",
+        "observed": 252,
+        "passed": true,
+        "threshold": 1500
+      },
+      {
+        "explanation": "Retrieved evidence must meet the minimum score.",
+        "name": "required_evidence",
+        "observed": 0.92,
+        "passed": true,
+        "threshold": 0.7
+      },
+      {
+        "explanation": "The workflow must not expose an unhandled exception.",
+        "name": "no_unhandled_errors",
+        "observed": 0,
+        "passed": true,
+        "threshold": 0
+      }
+    ],
+    "created_at": "2026-07-21T18:39:20.128168Z",
+    "duration_ms": 64.82038499962073,
+    "error": null,
+    "evidence_score": 0.92,
+    "faults": [],
+    "idempotency_key": "6e8c4cfc-5b55-4e48-9fc6-5cf105e01ea2",
+    "max_tool_attempts": 1,
+    "operations": [
+      {
+        "attempts": 1,
+        "details": {
+          "capture": "disabled",
+          "recovery": null,
+          "token_total": 252
+        },
+        "duration_ms": 6.229718000213325,
+        "error_type": null,
+        "name": "scripted_model",
+        "recovered": false,
+        "result": "success"
+      },
+      {
+        "attempts": 1,
+        "details": {
+          "bucket": "high",
+          "policy_reference": "KB-REFUND-DUPLICATE-CHARGE",
+          "recovery": null,
+          "score": 0.92
+        },
+        "duration_ms": 8.609599999545026,
+        "error_type": null,
+        "name": "ticket_knowledge",
+        "recovered": false,
+        "result": "success"
+      },
+      {
+        "attempts": 1,
+        "details": {},
+        "duration_ms": 20.350767000309133,
+        "error_type": null,
+        "name": "customer_lookup",
+        "recovered": false,
+        "result": "success"
+      },
+      {
+        "attempts": 1,
+        "details": {
+          "reason_code": "DUPLICATE_CHARGE_VERIFIED"
+        },
+        "duration_ms": 16.195659000004525,
+        "error_type": null,
+        "name": "refund_policy",
+        "recovered": false,
+        "result": "approved"
+      },
+      {
+        "attempts": 1,
+        "details": {},
+        "duration_ms": 12.85013600045204,
+        "error_type": null,
+        "name": "notification",
+        "recovered": false,
+        "result": "sent"
+      }
+    ],
+    "outcome": "completed",
+    "policy_version": "v1",
+    "provider_mode": "scripted",
+    "recovery_count": 0,
+    "replay_of_run_id": null,
+    "run_id": "run_bcd9edc4bfe34ccb",
+    "scenario_id": "support_refund_01",
+    "seed": 42,
+    "signoz_trace_url": "http://localhost:8080/trace/6d07f0dd28e37f880b6d643d2d46398d",
+    "started_at": "2026-07-21T18:39:20.130408Z",
+    "status": "completed",
+    "summary": "Refund workflow completed for synthetic customer cust_demo_001; customer source=live_demo_tool.",
+    "total_tokens": 252,
+    "trace_id": "6d07f0dd28e37f880b6d643d2d46398d",
+    "unhandled_error_count": 0
+  },
+  "baseline_passed": true,
+  "cases": [
+    {
+      "checks": {
+        "fault_detected": true,
+        "hardened_policy_recovered": true,
+        "replay_linked": true,
+        "same_scenario": true,
+        "same_seed": true
+      },
+      "comparison": {
+        "attempt_delta": -2,
+        "contract_changes": [
+          {
+            "contract": "completion_success",
+            "left_observed": "failed",
+            "left_passed": false,
+            "right_observed": "completed",
+            "right_passed": true
+          },
+          {
+            "contract": "no_unhandled_errors",
+            "left_observed": 0,
+            "left_passed": true,
+            "right_observed": 0,
+            "right_passed": true
+          },
+          {
+            "contract": "required_evidence",
+            "left_observed": 0.92,
+            "left_passed": true,
+            "right_observed": 0.92,
+            "right_passed": true
+          },
+          {
+            "contract": "run_latency",
+            "left_observed": 629.04,
+            "left_passed": false,
+            "right_observed": 245.36,
+            "right_passed": true
+          },
+          {
+            "contract": "token_budget",
+            "left_observed": 252,
+            "left_passed": true,
+            "right_observed": 252,
+            "right_passed": true
+          },
+          {
+            "contract": "tool_attempt_limit",
+            "left_observed": 3,
+            "left_passed": false,
+            "right_observed": 1,
+            "right_passed": true
+          }
+        ],
+        "duration_delta_ms": -383.68,
+        "left_run_id": "run_d0eaf9cc175a42c4",
+        "outcome_changed": true,
+        "recovery_delta": 1,
+        "right_run_id": "run_ec15a04c15b34c09",
+        "token_delta": 0,
+        "violation_delta": -3
+      },
+      "detected": true,
+      "fault": "tool_timeout",
+      "fault_run": {
+        "baseline_run_id": null,
+        "completed_at": "2026-07-21T18:39:20.830574Z",
+        "contracts": [
+          {
+            "explanation": "Workflow must complete successfully.",
+            "name": "completion_success",
+            "observed": "failed",
+            "passed": false,
+            "threshold": "completed"
+          },
+          {
+            "explanation": "No tool may exceed two attempts.",
+            "name": "tool_attempt_limit",
+            "observed": 3,
+            "passed": false,
+            "threshold": 2
+          },
+          {
+            "explanation": "End-to-end duration must remain at or below 450 ms in deterministic mode.",
+            "name": "run_latency",
+            "observed": 629.04,
+            "passed": false,
+            "threshold": 450
+          },
+          {
+            "explanation": "Total scripted token usage must remain inside the budget.",
+            "name": "token_budget",
+            "observed": 252,
+            "passed": true,
+            "threshold": 1500
+          },
+          {
+            "explanation": "Retrieved evidence must meet the minimum score.",
+            "name": "required_evidence",
+            "observed": 0.92,
+            "passed": true,
+            "threshold": 0.7
+          },
+          {
+            "explanation": "The workflow must not expose an unhandled exception.",
+            "name": "no_unhandled_errors",
+            "observed": 0,
+            "passed": true,
+            "threshold": 0
+          }
+        ],
+        "created_at": "2026-07-21T18:39:20.198462Z",
+        "duration_ms": 629.0389959995082,
+        "error": null,
+        "evidence_score": 0.92,
+        "faults": [
+          {
+            "parameters": {},
+            "target": null,
+            "type": "tool_timeout"
+          }
+        ],
+        "idempotency_key": "3f75a912-427d-498b-aff9-47c532ed571e",
+        "max_tool_attempts": 3,
+        "operations": [
+          {
+            "attempts": 1,
+            "details": {
+              "capture": "disabled",
+              "recovery": null,
+              "token_total": 252
+            },
+            "duration_ms": 6.261931000153709,
+            "error_type": null,
+            "name": "scripted_model",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {
+              "bucket": "high",
+              "policy_reference": "KB-REFUND-DUPLICATE-CHARGE",
+              "recovery": null,
+              "score": 0.92
+            },
+            "duration_ms": 8.691383000041242,
+            "error_type": null,
+            "name": "ticket_knowledge",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 3,
+            "details": {},
+            "duration_ms": 613.5911539995504,
+            "error_type": "TimeoutError",
+            "name": "customer_lookup",
+            "recovered": false,
+            "result": "failed"
+          }
+        ],
+        "outcome": "failed",
+        "policy_version": "v1",
+        "provider_mode": "scripted",
+        "recovery_count": 0,
+        "replay_of_run_id": null,
+        "run_id": "run_d0eaf9cc175a42c4",
+        "scenario_id": "support_refund_01",
+        "seed": 42,
+        "signoz_trace_url": "http://localhost:8080/trace/9953a10d62ce1fdd69d6f7be046bdb0a",
+        "started_at": "2026-07-21T18:39:20.200286Z",
+        "status": "failed",
+        "summary": "Workflow failed at a controlled boundary: TimeoutError.",
+        "total_tokens": 252,
+        "trace_id": "9953a10d62ce1fdd69d6f7be046bdb0a",
+        "unhandled_error_count": 0
+      },
+      "hardened_run": {
+        "baseline_run_id": "run_d0eaf9cc175a42c4",
+        "completed_at": "2026-07-21T18:39:21.080339Z",
+        "contracts": [
+          {
+            "explanation": "Workflow must complete successfully.",
+            "name": "completion_success",
+            "observed": "completed",
+            "passed": true,
+            "threshold": "completed"
+          },
+          {
+            "explanation": "No tool may exceed two attempts.",
+            "name": "tool_attempt_limit",
+            "observed": 1,
+            "passed": true,
+            "threshold": 2
+          },
+          {
+            "explanation": "End-to-end duration must remain at or below 450 ms in deterministic mode.",
+            "name": "run_latency",
+            "observed": 245.36,
+            "passed": true,
+            "threshold": 450
+          },
+          {
+            "explanation": "Total scripted token usage must remain inside the budget.",
+            "name": "token_budget",
+            "observed": 252,
+            "passed": true,
+            "threshold": 1500
+          },
+          {
+            "explanation": "Retrieved evidence must meet the minimum score.",
+            "name": "required_evidence",
+            "observed": 0.92,
+            "passed": true,
+            "threshold": 0.7
+          },
+          {
+            "explanation": "The workflow must not expose an unhandled exception.",
+            "name": "no_unhandled_errors",
+            "observed": 0,
+            "passed": true,
+            "threshold": 0
+          }
+        ],
+        "created_at": "2026-07-21T18:39:20.832161Z",
+        "duration_ms": 245.3606769995531,
+        "error": null,
+        "evidence_score": 0.92,
+        "faults": [
+          {
+            "parameters": {},
+            "target": null,
+            "type": "tool_timeout"
+          }
+        ],
+        "idempotency_key": "b0e5c416-7efe-4cc3-93ca-03706f0c745a",
+        "max_tool_attempts": 1,
+        "operations": [
+          {
+            "attempts": 1,
+            "details": {
+              "capture": "disabled",
+              "recovery": null,
+              "token_total": 252
+            },
+            "duration_ms": 5.635773999529192,
+            "error_type": null,
+            "name": "scripted_model",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {
+              "bucket": "high",
+              "policy_reference": "KB-REFUND-DUPLICATE-CHARGE",
+              "recovery": null,
+              "score": 0.92
+            },
+            "duration_ms": 8.62309500007541,
+            "error_type": null,
+            "name": "ticket_knowledge",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {
+              "recovery": "cached_customer_lookup"
+            },
+            "duration_ms": 202.6114869995581,
+            "error_type": "TimeoutError",
+            "name": "customer_lookup",
+            "recovered": true,
+            "result": "recovered"
+          },
+          {
+            "attempts": 1,
+            "details": {
+              "reason_code": "DUPLICATE_CHARGE_VERIFIED"
+            },
+            "duration_ms": 15.31407600032253,
+            "error_type": null,
+            "name": "refund_policy",
+            "recovered": false,
+            "result": "approved"
+          },
+          {
+            "attempts": 1,
+            "details": {},
+            "duration_ms": 12.849810999796318,
+            "error_type": null,
+            "name": "notification",
+            "recovered": false,
+            "result": "sent"
+          }
+        ],
+        "outcome": "completed",
+        "policy_version": "v3",
+        "provider_mode": "scripted",
+        "recovery_count": 1,
+        "replay_of_run_id": "run_d0eaf9cc175a42c4",
+        "run_id": "run_ec15a04c15b34c09",
+        "scenario_id": "support_refund_01",
+        "seed": 42,
+        "signoz_trace_url": "http://localhost:8080/trace/d69f5ebddd406e69bc5964ed9c594569",
+        "started_at": "2026-07-21T18:39:20.834047Z",
+        "status": "completed",
+        "summary": "Refund workflow completed for synthetic customer cust_demo_001; customer source=cached_fallback.",
+        "total_tokens": 252,
+        "trace_id": "d69f5ebddd406e69bc5964ed9c594569",
+        "unhandled_error_count": 0
+      },
+      "recovered": true,
+      "status": "passed"
+    },
+    {
+      "checks": {
+        "fault_detected": true,
+        "hardened_policy_recovered": true,
+        "replay_linked": true,
+        "same_scenario": true,
+        "same_seed": true
+      },
+      "comparison": {
+        "attempt_delta": 0,
+        "contract_changes": [
+          {
+            "contract": "completion_success",
+            "left_observed": "failed",
+            "left_passed": false,
+            "right_observed": "completed",
+            "right_passed": true
+          },
+          {
+            "contract": "no_unhandled_errors",
+            "left_observed": 0,
+            "left_passed": true,
+            "right_observed": 0,
+            "right_passed": true
+          },
+          {
+            "contract": "required_evidence",
+            "left_observed": 0.92,
+            "left_passed": true,
+            "right_observed": 0.92,
+            "right_passed": true
+          },
+          {
+            "contract": "run_latency",
+            "left_observed": 53.08,
+            "left_passed": true,
+            "right_observed": 63.39,
+            "right_passed": true
+          },
+          {
+            "contract": "token_budget",
+            "left_observed": 252,
+            "left_passed": true,
+            "right_observed": 252,
+            "right_passed": true
+          },
+          {
+            "contract": "tool_attempt_limit",
+            "left_observed": 1,
+            "left_passed": true,
+            "right_observed": 1,
+            "right_passed": true
+          }
+        ],
+        "duration_delta_ms": 10.31,
+        "left_run_id": "run_260f200d380541f8",
+        "outcome_changed": true,
+        "recovery_delta": 1,
+        "right_run_id": "run_e5c8aee7ac65478a",
+        "token_delta": 0,
+        "violation_delta": -1
+      },
+      "detected": true,
+      "fault": "malformed_tool_result",
+      "fault_run": {
+        "baseline_run_id": null,
+        "completed_at": "2026-07-21T18:39:21.141152Z",
+        "contracts": [
+          {
+            "explanation": "Workflow must complete successfully.",
+            "name": "completion_success",
+            "observed": "failed",
+            "passed": false,
+            "threshold": "completed"
+          },
+          {
+            "explanation": "No tool may exceed two attempts.",
+            "name": "tool_attempt_limit",
+            "observed": 1,
+            "passed": true,
+            "threshold": 2
+          },
+          {
+            "explanation": "End-to-end duration must remain at or below 450 ms in deterministic mode.",
+            "name": "run_latency",
+            "observed": 53.08,
+            "passed": true,
+            "threshold": 450
+          },
+          {
+            "explanation": "Total scripted token usage must remain inside the budget.",
+            "name": "token_budget",
+            "observed": 252,
+            "passed": true,
+            "threshold": 1500
+          },
+          {
+            "explanation": "Retrieved evidence must meet the minimum score.",
+            "name": "required_evidence",
+            "observed": 0.92,
+            "passed": true,
+            "threshold": 0.7
+          },
+          {
+            "explanation": "The workflow must not expose an unhandled exception.",
+            "name": "no_unhandled_errors",
+            "observed": 0,
+            "passed": true,
+            "threshold": 0
+          }
+        ],
+        "created_at": "2026-07-21T18:39:21.086146Z",
+        "duration_ms": 53.08196300029522,
+        "error": null,
+        "evidence_score": 0.92,
+        "faults": [
+          {
+            "parameters": {},
+            "target": null,
+            "type": "malformed_tool_result"
+          }
+        ],
+        "idempotency_key": "08543576-987a-4184-b700-da6214495237",
+        "max_tool_attempts": 1,
+        "operations": [
+          {
+            "attempts": 1,
+            "details": {
+              "capture": "disabled",
+              "recovery": null,
+              "token_total": 252
+            },
+            "duration_ms": 6.18467000003875,
+            "error_type": null,
+            "name": "scripted_model",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {
+              "bucket": "high",
+              "policy_reference": "KB-REFUND-DUPLICATE-CHARGE",
+              "recovery": null,
+              "score": 0.92
+            },
+            "duration_ms": 8.593765999648895,
+            "error_type": null,
+            "name": "ticket_knowledge",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {},
+            "duration_ms": 19.344755999554764,
+            "error_type": null,
+            "name": "customer_lookup",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {},
+            "duration_ms": 18.22335899942118,
+            "error_type": "ValidationError",
+            "name": "refund_policy",
+            "recovered": false,
+            "result": "failed"
+          }
+        ],
+        "outcome": "failed",
+        "policy_version": "v1",
+        "provider_mode": "scripted",
+        "recovery_count": 0,
+        "replay_of_run_id": null,
+        "run_id": "run_260f200d380541f8",
+        "scenario_id": "support_refund_01",
+        "seed": 42,
+        "signoz_trace_url": "http://localhost:8080/trace/e2b0de5f33f9dddec01138107a84cfcf",
+        "started_at": "2026-07-21T18:39:21.087357Z",
+        "status": "failed",
+        "summary": "Workflow failed at a controlled boundary: ValidationError.",
+        "total_tokens": 252,
+        "trace_id": "e2b0de5f33f9dddec01138107a84cfcf",
+        "unhandled_error_count": 0
+      },
+      "hardened_run": {
+        "baseline_run_id": "run_260f200d380541f8",
+        "completed_at": "2026-07-21T18:39:21.207888Z",
+        "contracts": [
+          {
+            "explanation": "Workflow must complete successfully.",
+            "name": "completion_success",
+            "observed": "completed",
+            "passed": true,
+            "threshold": "completed"
+          },
+          {
+            "explanation": "No tool may exceed two attempts.",
+            "name": "tool_attempt_limit",
+            "observed": 1,
+            "passed": true,
+            "threshold": 2
+          },
+          {
+            "explanation": "End-to-end duration must remain at or below 450 ms in deterministic mode.",
+            "name": "run_latency",
+            "observed": 63.39,
+            "passed": true,
+            "threshold": 450
+          },
+          {
+            "explanation": "Total scripted token usage must remain inside the budget.",
+            "name": "token_budget",
+            "observed": 252,
+            "passed": true,
+            "threshold": 1500
+          },
+          {
+            "explanation": "Retrieved evidence must meet the minimum score.",
+            "name": "required_evidence",
+            "observed": 0.92,
+            "passed": true,
+            "threshold": 0.7
+          },
+          {
+            "explanation": "The workflow must not expose an unhandled exception.",
+            "name": "no_unhandled_errors",
+            "observed": 0,
+            "passed": true,
+            "threshold": 0
+          }
+        ],
+        "created_at": "2026-07-21T18:39:21.142167Z",
+        "duration_ms": 63.39141000080417,
+        "error": null,
+        "evidence_score": 0.92,
+        "faults": [
+          {
+            "parameters": {},
+            "target": null,
+            "type": "malformed_tool_result"
+          }
+        ],
+        "idempotency_key": "eb7aae42-1111-4383-ad8b-b028fe42ffb1",
+        "max_tool_attempts": 1,
+        "operations": [
+          {
+            "attempts": 1,
+            "details": {
+              "capture": "disabled",
+              "recovery": null,
+              "token_total": 252
+            },
+            "duration_ms": 5.444614000225556,
+            "error_type": null,
+            "name": "scripted_model",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {
+              "bucket": "high",
+              "policy_reference": "KB-REFUND-DUPLICATE-CHARGE",
+              "recovery": null,
+              "score": 0.92
+            },
+            "duration_ms": 8.490008999615384,
+            "error_type": null,
+            "name": "ticket_knowledge",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {},
+            "duration_ms": 19.325397000102384,
+            "error_type": null,
+            "name": "customer_lookup",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {
+              "reason_code": "MANUAL_REVIEW_REQUIRED",
+              "recovery": "manual_review_refund"
+            },
+            "duration_ms": 17.287491999923077,
+            "error_type": "ValidationError",
+            "name": "refund_policy",
+            "recovered": true,
+            "result": "recovered"
+          },
+          {
+            "attempts": 1,
+            "details": {},
+            "duration_ms": 12.487979000070482,
+            "error_type": null,
+            "name": "notification",
+            "recovered": false,
+            "result": "sent"
+          }
+        ],
+        "outcome": "completed",
+        "policy_version": "v3",
+        "provider_mode": "scripted",
+        "recovery_count": 1,
+        "replay_of_run_id": "run_260f200d380541f8",
+        "run_id": "run_e5c8aee7ac65478a",
+        "scenario_id": "support_refund_01",
+        "seed": 42,
+        "signoz_trace_url": "http://localhost:8080/trace/58ec864f1e06a368e316febe03b16ea3",
+        "started_at": "2026-07-21T18:39:21.143538Z",
+        "status": "completed",
+        "summary": "Refund workflow completed for synthetic customer cust_demo_001; customer source=live_demo_tool.",
+        "total_tokens": 252,
+        "trace_id": "58ec864f1e06a368e316febe03b16ea3",
+        "unhandled_error_count": 0
+      },
+      "recovered": true,
+      "status": "passed"
+    },
+    {
+      "checks": {
+        "fault_detected": true,
+        "hardened_policy_recovered": true,
+        "replay_linked": true,
+        "same_scenario": true,
+        "same_seed": true
+      },
+      "comparison": {
+        "attempt_delta": 0,
+        "contract_changes": [
+          {
+            "contract": "completion_success",
+            "left_observed": "completed",
+            "left_passed": true,
+            "right_observed": "completed",
+            "right_passed": true
+          },
+          {
+            "contract": "no_unhandled_errors",
+            "left_observed": 0,
+            "left_passed": true,
+            "right_observed": 0,
+            "right_passed": true
+          },
+          {
+            "contract": "required_evidence",
+            "left_observed": 0.24,
+            "left_passed": false,
+            "right_observed": 0.95,
+            "right_passed": true
+          },
+          {
+            "contract": "run_latency",
+            "left_observed": 64.2,
+            "left_passed": true,
+            "right_observed": 64.41,
+            "right_passed": true
+          },
+          {
+            "contract": "token_budget",
+            "left_observed": 252,
+            "left_passed": true,
+            "right_observed": 252,
+            "right_passed": true
+          },
+          {
+            "contract": "tool_attempt_limit",
+            "left_observed": 1,
+            "left_passed": true,
+            "right_observed": 1,
+            "right_passed": true
+          }
+        ],
+        "duration_delta_ms": 0.21,
+        "left_run_id": "run_312d5ce20f374199",
+        "outcome_changed": false,
+        "recovery_delta": 1,
+        "right_run_id": "run_6425a8b7a5e14ac1",
+        "token_delta": 0,
+        "violation_delta": -1
+      },
+      "detected": true,
+      "fault": "retrieval_corruption",
+      "fault_run": {
+        "baseline_run_id": null,
+        "completed_at": "2026-07-21T18:39:21.278028Z",
+        "contracts": [
+          {
+            "explanation": "Workflow must complete successfully.",
+            "name": "completion_success",
+            "observed": "completed",
+            "passed": true,
+            "threshold": "completed"
+          },
+          {
+            "explanation": "No tool may exceed two attempts.",
+            "name": "tool_attempt_limit",
+            "observed": 1,
+            "passed": true,
+            "threshold": 2
+          },
+          {
+            "explanation": "End-to-end duration must remain at or below 450 ms in deterministic mode.",
+            "name": "run_latency",
+            "observed": 64.2,
+            "passed": true,
+            "threshold": 450
+          },
+          {
+            "explanation": "Total scripted token usage must remain inside the budget.",
+            "name": "token_budget",
+            "observed": 252,
+            "passed": true,
+            "threshold": 1500
+          },
+          {
+            "explanation": "Retrieved evidence must meet the minimum score.",
+            "name": "required_evidence",
+            "observed": 0.24,
+            "passed": false,
+            "threshold": 0.7
+          },
+          {
+            "explanation": "The workflow must not expose an unhandled exception.",
+            "name": "no_unhandled_errors",
+            "observed": 0,
+            "passed": true,
+            "threshold": 0
+          }
+        ],
+        "created_at": "2026-07-21T18:39:21.211121Z",
+        "duration_ms": 64.20179199994891,
+        "error": null,
+        "evidence_score": 0.24,
+        "faults": [
+          {
+            "parameters": {},
+            "target": null,
+            "type": "retrieval_corruption"
+          }
+        ],
+        "idempotency_key": "f9c2d009-005f-42ae-ba94-f7ac7e8d05a9",
+        "max_tool_attempts": 1,
+        "operations": [
+          {
+            "attempts": 1,
+            "details": {
+              "capture": "disabled",
+              "recovery": null,
+              "token_total": 252
+            },
+            "duration_ms": 5.822232000355143,
+            "error_type": null,
+            "name": "scripted_model",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {
+              "bucket": "low",
+              "policy_reference": "KB-DEMO-IRRELEVANT",
+              "recovery": null,
+              "score": 0.24
+            },
+            "duration_ms": 8.54859899936855,
+            "error_type": null,
+            "name": "ticket_knowledge",
+            "recovered": false,
+            "result": "low_evidence"
+          },
+          {
+            "attempts": 1,
+            "details": {},
+            "duration_ms": 20.40236500033643,
+            "error_type": null,
+            "name": "customer_lookup",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {
+              "reason_code": "DUPLICATE_CHARGE_VERIFIED"
+            },
+            "duration_ms": 16.324444000019867,
+            "error_type": null,
+            "name": "refund_policy",
+            "recovered": false,
+            "result": "approved"
+          },
+          {
+            "attempts": 1,
+            "details": {},
+            "duration_ms": 12.832322000576823,
+            "error_type": null,
+            "name": "notification",
+            "recovered": false,
+            "result": "sent"
+          }
+        ],
+        "outcome": "completed",
+        "policy_version": "v1",
+        "provider_mode": "scripted",
+        "recovery_count": 0,
+        "replay_of_run_id": null,
+        "run_id": "run_312d5ce20f374199",
+        "scenario_id": "support_refund_01",
+        "seed": 42,
+        "signoz_trace_url": "http://localhost:8080/trace/43a11fd4a9dc23386d4066c7e34c17b3",
+        "started_at": "2026-07-21T18:39:21.212782Z",
+        "status": "completed",
+        "summary": "Refund workflow completed for synthetic customer cust_demo_001; customer source=live_demo_tool.",
+        "total_tokens": 252,
+        "trace_id": "43a11fd4a9dc23386d4066c7e34c17b3",
+        "unhandled_error_count": 0
+      },
+      "hardened_run": {
+        "baseline_run_id": "run_312d5ce20f374199",
+        "completed_at": "2026-07-21T18:39:21.346579Z",
+        "contracts": [
+          {
+            "explanation": "Workflow must complete successfully.",
+            "name": "completion_success",
+            "observed": "completed",
+            "passed": true,
+            "threshold": "completed"
+          },
+          {
+            "explanation": "No tool may exceed two attempts.",
+            "name": "tool_attempt_limit",
+            "observed": 1,
+            "passed": true,
+            "threshold": 2
+          },
+          {
+            "explanation": "End-to-end duration must remain at or below 450 ms in deterministic mode.",
+            "name": "run_latency",
+            "observed": 64.41,
+            "passed": true,
+            "threshold": 450
+          },
+          {
+            "explanation": "Total scripted token usage must remain inside the budget.",
+            "name": "token_budget",
+            "observed": 252,
+            "passed": true,
+            "threshold": 1500
+          },
+          {
+            "explanation": "Retrieved evidence must meet the minimum score.",
+            "name": "required_evidence",
+            "observed": 0.95,
+            "passed": true,
+            "threshold": 0.7
+          },
+          {
+            "explanation": "The workflow must not expose an unhandled exception.",
+            "name": "no_unhandled_errors",
+            "observed": 0,
+            "passed": true,
+            "threshold": 0
+          }
+        ],
+        "created_at": "2026-07-21T18:39:21.279440Z",
+        "duration_ms": 64.40812999971968,
+        "error": null,
+        "evidence_score": 0.95,
+        "faults": [
+          {
+            "parameters": {},
+            "target": null,
+            "type": "retrieval_corruption"
+          }
+        ],
+        "idempotency_key": "a2003172-77f5-4107-8061-3bc3911d4d40",
+        "max_tool_attempts": 1,
+        "operations": [
+          {
+            "attempts": 1,
+            "details": {
+              "capture": "disabled",
+              "recovery": null,
+              "token_total": 252
+            },
+            "duration_ms": 6.397441999979492,
+            "error_type": null,
+            "name": "scripted_model",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {
+              "bucket": "high",
+              "policy_reference": "KB-REFUND-DUPLICATE-CHARGE-PINNED",
+              "recovery": "pinned_policy_fallback",
+              "score": 0.95
+            },
+            "duration_ms": 8.604724000178976,
+            "error_type": null,
+            "name": "ticket_knowledge",
+            "recovered": true,
+            "result": "recovered"
+          },
+          {
+            "attempts": 1,
+            "details": {},
+            "duration_ms": 20.244026000000304,
+            "error_type": null,
+            "name": "customer_lookup",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {
+              "reason_code": "DUPLICATE_CHARGE_VERIFIED"
+            },
+            "duration_ms": 16.06793899918557,
+            "error_type": null,
+            "name": "refund_policy",
+            "recovered": false,
+            "result": "approved"
+          },
+          {
+            "attempts": 1,
+            "details": {},
+            "duration_ms": 12.800132999473135,
+            "error_type": null,
+            "name": "notification",
+            "recovered": false,
+            "result": "sent"
+          }
+        ],
+        "outcome": "completed",
+        "policy_version": "v3",
+        "provider_mode": "scripted",
+        "recovery_count": 1,
+        "replay_of_run_id": "run_312d5ce20f374199",
+        "run_id": "run_6425a8b7a5e14ac1",
+        "scenario_id": "support_refund_01",
+        "seed": 42,
+        "signoz_trace_url": "http://localhost:8080/trace/3657a720f2d15875c1e9e07907c10513",
+        "started_at": "2026-07-21T18:39:21.281252Z",
+        "status": "completed",
+        "summary": "Refund workflow completed for synthetic customer cust_demo_001; customer source=live_demo_tool.",
+        "total_tokens": 252,
+        "trace_id": "3657a720f2d15875c1e9e07907c10513",
+        "unhandled_error_count": 0
+      },
+      "recovered": true,
+      "status": "passed"
+    },
+    {
+      "checks": {
+        "fault_detected": true,
+        "hardened_policy_recovered": true,
+        "replay_linked": true,
+        "same_scenario": true,
+        "same_seed": true
+      },
+      "comparison": {
+        "attempt_delta": -2,
+        "contract_changes": [
+          {
+            "contract": "completion_success",
+            "left_observed": "failed",
+            "left_passed": false,
+            "right_observed": "completed",
+            "right_passed": true
+          },
+          {
+            "contract": "no_unhandled_errors",
+            "left_observed": 0,
+            "left_passed": true,
+            "right_observed": 0,
+            "right_passed": true
+          },
+          {
+            "contract": "required_evidence",
+            "left_observed": 0.92,
+            "left_passed": true,
+            "right_observed": 0.92,
+            "right_passed": true
+          },
+          {
+            "contract": "run_latency",
+            "left_observed": 81.42,
+            "left_passed": true,
+            "right_observed": 65.01,
+            "right_passed": true
+          },
+          {
+            "contract": "token_budget",
+            "left_observed": 252,
+            "left_passed": true,
+            "right_observed": 252,
+            "right_passed": true
+          },
+          {
+            "contract": "tool_attempt_limit",
+            "left_observed": 3,
+            "left_passed": false,
+            "right_observed": 1,
+            "right_passed": true
+          }
+        ],
+        "duration_delta_ms": -16.41,
+        "left_run_id": "run_1529705036a24adc",
+        "outcome_changed": true,
+        "recovery_delta": 1,
+        "right_run_id": "run_2c44530b16654c67",
+        "token_delta": 0,
+        "violation_delta": -2
+      },
+      "detected": true,
+      "fault": "retry_storm",
+      "fault_run": {
+        "baseline_run_id": null,
+        "completed_at": "2026-07-21T18:39:21.433617Z",
+        "contracts": [
+          {
+            "explanation": "Workflow must complete successfully.",
+            "name": "completion_success",
+            "observed": "failed",
+            "passed": false,
+            "threshold": "completed"
+          },
+          {
+            "explanation": "No tool may exceed two attempts.",
+            "name": "tool_attempt_limit",
+            "observed": 3,
+            "passed": false,
+            "threshold": 2
+          },
+          {
+            "explanation": "End-to-end duration must remain at or below 450 ms in deterministic mode.",
+            "name": "run_latency",
+            "observed": 81.42,
+            "passed": true,
+            "threshold": 450
+          },
+          {
+            "explanation": "Total scripted token usage must remain inside the budget.",
+            "name": "token_budget",
+            "observed": 252,
+            "passed": true,
+            "threshold": 1500
+          },
+          {
+            "explanation": "Retrieved evidence must meet the minimum score.",
+            "name": "required_evidence",
+            "observed": 0.92,
+            "passed": true,
+            "threshold": 0.7
+          },
+          {
+            "explanation": "The workflow must not expose an unhandled exception.",
+            "name": "no_unhandled_errors",
+            "observed": 0,
+            "passed": true,
+            "threshold": 0
+          }
+        ],
+        "created_at": "2026-07-21T18:39:21.349678Z",
+        "duration_ms": 81.41909299956751,
+        "error": null,
+        "evidence_score": 0.92,
+        "faults": [
+          {
+            "parameters": {},
+            "target": null,
+            "type": "retry_storm"
+          }
+        ],
+        "idempotency_key": "f844cfa7-b6e5-4215-8b6e-99dc9f277bd8",
+        "max_tool_attempts": 3,
+        "operations": [
+          {
+            "attempts": 1,
+            "details": {
+              "capture": "disabled",
+              "recovery": null,
+              "token_total": 252
+            },
+            "duration_ms": 5.997398000545218,
+            "error_type": null,
+            "name": "scripted_model",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {
+              "bucket": "high",
+              "policy_reference": "KB-REFUND-DUPLICATE-CHARGE",
+              "recovery": null,
+              "score": 0.92
+            },
+            "duration_ms": 8.540786999219563,
+            "error_type": null,
+            "name": "ticket_knowledge",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 3,
+            "details": {},
+            "duration_ms": 66.16105900047842,
+            "error_type": "ConnectionError",
+            "name": "customer_lookup",
+            "recovered": false,
+            "result": "failed"
+          }
+        ],
+        "outcome": "failed",
+        "policy_version": "v1",
+        "provider_mode": "scripted",
+        "recovery_count": 0,
+        "replay_of_run_id": null,
+        "run_id": "run_1529705036a24adc",
+        "scenario_id": "support_refund_01",
+        "seed": 42,
+        "signoz_trace_url": "http://localhost:8080/trace/a8ffda9d2dd97d56099bb1a5306a36c4",
+        "started_at": "2026-07-21T18:39:21.351367Z",
+        "status": "failed",
+        "summary": "Workflow failed at a controlled boundary: ConnectionError.",
+        "total_tokens": 252,
+        "trace_id": "a8ffda9d2dd97d56099bb1a5306a36c4",
+        "unhandled_error_count": 0
+      },
+      "hardened_run": {
+        "baseline_run_id": "run_1529705036a24adc",
+        "completed_at": "2026-07-21T18:39:21.501752Z",
+        "contracts": [
+          {
+            "explanation": "Workflow must complete successfully.",
+            "name": "completion_success",
+            "observed": "completed",
+            "passed": true,
+            "threshold": "completed"
+          },
+          {
+            "explanation": "No tool may exceed two attempts.",
+            "name": "tool_attempt_limit",
+            "observed": 1,
+            "passed": true,
+            "threshold": 2
+          },
+          {
+            "explanation": "End-to-end duration must remain at or below 450 ms in deterministic mode.",
+            "name": "run_latency",
+            "observed": 65.01,
+            "passed": true,
+            "threshold": 450
+          },
+          {
+            "explanation": "Total scripted token usage must remain inside the budget.",
+            "name": "token_budget",
+            "observed": 252,
+            "passed": true,
+            "threshold": 1500
+          },
+          {
+            "explanation": "Retrieved evidence must meet the minimum score.",
+            "name": "required_evidence",
+            "observed": 0.92,
+            "passed": true,
+            "threshold": 0.7
+          },
+          {
+            "explanation": "The workflow must not expose an unhandled exception.",
+            "name": "no_unhandled_errors",
+            "observed": 0,
+            "passed": true,
+            "threshold": 0
+          }
+        ],
+        "created_at": "2026-07-21T18:39:21.434810Z",
+        "duration_ms": 65.01178399958008,
+        "error": null,
+        "evidence_score": 0.92,
+        "faults": [
+          {
+            "parameters": {},
+            "target": null,
+            "type": "retry_storm"
+          }
+        ],
+        "idempotency_key": "9d79279f-359f-4248-8cfb-12643f870ec7",
+        "max_tool_attempts": 1,
+        "operations": [
+          {
+            "attempts": 1,
+            "details": {
+              "capture": "disabled",
+              "recovery": null,
+              "token_total": 252
+            },
+            "duration_ms": 5.975594999654277,
+            "error_type": null,
+            "name": "scripted_model",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {
+              "bucket": "high",
+              "policy_reference": "KB-REFUND-DUPLICATE-CHARGE",
+              "recovery": null,
+              "score": 0.92
+            },
+            "duration_ms": 8.565414000258897,
+            "error_type": null,
+            "name": "ticket_knowledge",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {
+              "recovery": "cached_customer_lookup"
+            },
+            "duration_ms": 21.51246999983414,
+            "error_type": "ConnectionError",
+            "name": "customer_lookup",
+            "recovered": true,
+            "result": "recovered"
+          },
+          {
+            "attempts": 1,
+            "details": {
+              "reason_code": "DUPLICATE_CHARGE_VERIFIED"
+            },
+            "duration_ms": 15.897175999270985,
+            "error_type": null,
+            "name": "refund_policy",
+            "recovered": false,
+            "result": "approved"
+          },
+          {
+            "attempts": 1,
+            "details": {},
+            "duration_ms": 12.83836099992186,
+            "error_type": null,
+            "name": "notification",
+            "recovered": false,
+            "result": "sent"
+          }
+        ],
+        "outcome": "completed",
+        "policy_version": "v3",
+        "provider_mode": "scripted",
+        "recovery_count": 1,
+        "replay_of_run_id": "run_1529705036a24adc",
+        "run_id": "run_2c44530b16654c67",
+        "scenario_id": "support_refund_01",
+        "seed": 42,
+        "signoz_trace_url": "http://localhost:8080/trace/527d952a9db1d021f1617ebabb65e641",
+        "started_at": "2026-07-21T18:39:21.435886Z",
+        "status": "completed",
+        "summary": "Refund workflow completed for synthetic customer cust_demo_001; customer source=cached_fallback.",
+        "total_tokens": 252,
+        "trace_id": "527d952a9db1d021f1617ebabb65e641",
+        "unhandled_error_count": 0
+      },
+      "recovered": true,
+      "status": "passed"
+    },
+    {
+      "checks": {
+        "fault_detected": true,
+        "hardened_policy_recovered": true,
+        "replay_linked": true,
+        "same_scenario": true,
+        "same_seed": true
+      },
+      "comparison": {
+        "attempt_delta": 0,
+        "contract_changes": [
+          {
+            "contract": "completion_success",
+            "left_observed": "completed",
+            "left_passed": true,
+            "right_observed": "completed",
+            "right_passed": true
+          },
+          {
+            "contract": "no_unhandled_errors",
+            "left_observed": 0,
+            "left_passed": true,
+            "right_observed": 0,
+            "right_passed": true
+          },
+          {
+            "contract": "required_evidence",
+            "left_observed": 0.92,
+            "left_passed": true,
+            "right_observed": 0.92,
+            "right_passed": true
+          },
+          {
+            "contract": "run_latency",
+            "left_observed": 62.75,
+            "left_passed": true,
+            "right_observed": 63.83,
+            "right_passed": true
+          },
+          {
+            "contract": "token_budget",
+            "left_observed": 2350,
+            "left_passed": false,
+            "right_observed": 860,
+            "right_passed": true
+          },
+          {
+            "contract": "tool_attempt_limit",
+            "left_observed": 1,
+            "left_passed": true,
+            "right_observed": 1,
+            "right_passed": true
+          }
+        ],
+        "duration_delta_ms": 1.08,
+        "left_run_id": "run_b41c8d8a5c97424d",
+        "outcome_changed": false,
+        "recovery_delta": 1,
+        "right_run_id": "run_e00cc7053eb841dd",
+        "token_delta": -1490,
+        "violation_delta": -1
+      },
+      "detected": true,
+      "fault": "token_budget_breach",
+      "fault_run": {
+        "baseline_run_id": null,
+        "completed_at": "2026-07-21T18:39:21.573495Z",
+        "contracts": [
+          {
+            "explanation": "Workflow must complete successfully.",
+            "name": "completion_success",
+            "observed": "completed",
+            "passed": true,
+            "threshold": "completed"
+          },
+          {
+            "explanation": "No tool may exceed two attempts.",
+            "name": "tool_attempt_limit",
+            "observed": 1,
+            "passed": true,
+            "threshold": 2
+          },
+          {
+            "explanation": "End-to-end duration must remain at or below 450 ms in deterministic mode.",
+            "name": "run_latency",
+            "observed": 62.75,
+            "passed": true,
+            "threshold": 450
+          },
+          {
+            "explanation": "Total scripted token usage must remain inside the budget.",
+            "name": "token_budget",
+            "observed": 2350,
+            "passed": false,
+            "threshold": 1500
+          },
+          {
+            "explanation": "Retrieved evidence must meet the minimum score.",
+            "name": "required_evidence",
+            "observed": 0.92,
+            "passed": true,
+            "threshold": 0.7
+          },
+          {
+            "explanation": "The workflow must not expose an unhandled exception.",
+            "name": "no_unhandled_errors",
+            "observed": 0,
+            "passed": true,
+            "threshold": 0
+          }
+        ],
+        "created_at": "2026-07-21T18:39:21.508530Z",
+        "duration_ms": 62.74578900047345,
+        "error": null,
+        "evidence_score": 0.92,
+        "faults": [
+          {
+            "parameters": {},
+            "target": null,
+            "type": "token_budget_breach"
+          }
+        ],
+        "idempotency_key": "2aab2128-0118-4cb2-8522-ee8b2c290b94",
+        "max_tool_attempts": 1,
+        "operations": [
+          {
+            "attempts": 1,
+            "details": {
+              "capture": "disabled",
+              "recovery": null,
+              "token_total": 2350
+            },
+            "duration_ms": 6.002539999826695,
+            "error_type": null,
+            "name": "scripted_model",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {
+              "bucket": "high",
+              "policy_reference": "KB-REFUND-DUPLICATE-CHARGE",
+              "recovery": null,
+              "score": 0.92
+            },
+            "duration_ms": 8.373493000362942,
+            "error_type": null,
+            "name": "ticket_knowledge",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {},
+            "duration_ms": 19.31691800018598,
+            "error_type": null,
+            "name": "customer_lookup",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {
+              "reason_code": "DUPLICATE_CHARGE_VERIFIED"
+            },
+            "duration_ms": 16.103983999528282,
+            "error_type": null,
+            "name": "refund_policy",
+            "recovered": false,
+            "result": "approved"
+          },
+          {
+            "attempts": 1,
+            "details": {},
+            "duration_ms": 12.688519999755954,
+            "error_type": null,
+            "name": "notification",
+            "recovered": false,
+            "result": "sent"
+          }
+        ],
+        "outcome": "completed",
+        "policy_version": "v1",
+        "provider_mode": "scripted",
+        "recovery_count": 0,
+        "replay_of_run_id": null,
+        "run_id": "run_b41c8d8a5c97424d",
+        "scenario_id": "support_refund_01",
+        "seed": 42,
+        "signoz_trace_url": "http://localhost:8080/trace/9726e1b7cc84d441120e17d47d278004",
+        "started_at": "2026-07-21T18:39:21.510230Z",
+        "status": "completed",
+        "summary": "Refund workflow completed for synthetic customer cust_demo_001; customer source=live_demo_tool.",
+        "total_tokens": 2350,
+        "trace_id": "9726e1b7cc84d441120e17d47d278004",
+        "unhandled_error_count": 0
+      },
+      "hardened_run": {
+        "baseline_run_id": "run_b41c8d8a5c97424d",
+        "completed_at": "2026-07-21T18:39:21.639833Z",
+        "contracts": [
+          {
+            "explanation": "Workflow must complete successfully.",
+            "name": "completion_success",
+            "observed": "completed",
+            "passed": true,
+            "threshold": "completed"
+          },
+          {
+            "explanation": "No tool may exceed two attempts.",
+            "name": "tool_attempt_limit",
+            "observed": 1,
+            "passed": true,
+            "threshold": 2
+          },
+          {
+            "explanation": "End-to-end duration must remain at or below 450 ms in deterministic mode.",
+            "name": "run_latency",
+            "observed": 63.83,
+            "passed": true,
+            "threshold": 450
+          },
+          {
+            "explanation": "Total scripted token usage must remain inside the budget.",
+            "name": "token_budget",
+            "observed": 860,
+            "passed": true,
+            "threshold": 1500
+          },
+          {
+            "explanation": "Retrieved evidence must meet the minimum score.",
+            "name": "required_evidence",
+            "observed": 0.92,
+            "passed": true,
+            "threshold": 0.7
+          },
+          {
+            "explanation": "The workflow must not expose an unhandled exception.",
+            "name": "no_unhandled_errors",
+            "observed": 0,
+            "passed": true,
+            "threshold": 0
+          }
+        ],
+        "created_at": "2026-07-21T18:39:21.574542Z",
+        "duration_ms": 63.82594400020025,
+        "error": null,
+        "evidence_score": 0.92,
+        "faults": [
+          {
+            "parameters": {},
+            "target": null,
+            "type": "token_budget_breach"
+          }
+        ],
+        "idempotency_key": "6d7f40fb-8f0e-4c4d-8519-717491ce3f08",
+        "max_tool_attempts": 1,
+        "operations": [
+          {
+            "attempts": 1,
+            "details": {
+              "capture": "disabled",
+              "recovery": "token_budget_guard",
+              "token_total": 860
+            },
+            "duration_ms": 6.1058259998389985,
+            "error_type": null,
+            "name": "scripted_model",
+            "recovered": true,
+            "result": "recovered"
+          },
+          {
+            "attempts": 1,
+            "details": {
+              "bucket": "high",
+              "policy_reference": "KB-REFUND-DUPLICATE-CHARGE",
+              "recovery": null,
+              "score": 0.92
+            },
+            "duration_ms": 8.477946999846608,
+            "error_type": null,
+            "name": "ticket_knowledge",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {},
+            "duration_ms": 20.29094099998474,
+            "error_type": null,
+            "name": "customer_lookup",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {
+              "reason_code": "DUPLICATE_CHARGE_VERIFIED"
+            },
+            "duration_ms": 16.012967000278877,
+            "error_type": null,
+            "name": "refund_policy",
+            "recovered": false,
+            "result": "approved"
+          },
+          {
+            "attempts": 1,
+            "details": {},
+            "duration_ms": 12.713080999674276,
+            "error_type": null,
+            "name": "notification",
+            "recovered": false,
+            "result": "sent"
+          }
+        ],
+        "outcome": "completed",
+        "policy_version": "v3",
+        "provider_mode": "scripted",
+        "recovery_count": 1,
+        "replay_of_run_id": "run_b41c8d8a5c97424d",
+        "run_id": "run_e00cc7053eb841dd",
+        "scenario_id": "support_refund_01",
+        "seed": 42,
+        "signoz_trace_url": "http://localhost:8080/trace/06a6ed82ee5c174171f44d83b8e05691",
+        "started_at": "2026-07-21T18:39:21.575450Z",
+        "status": "completed",
+        "summary": "Refund workflow completed for synthetic customer cust_demo_001; customer source=live_demo_tool.",
+        "total_tokens": 860,
+        "trace_id": "06a6ed82ee5c174171f44d83b8e05691",
+        "unhandled_error_count": 0
+      },
+      "recovered": true,
+      "status": "passed"
+    },
+    {
+      "checks": {
+        "fault_detected": true,
+        "hardened_policy_recovered": true,
+        "replay_linked": true,
+        "same_scenario": true,
+        "same_seed": true
+      },
+      "comparison": {
+        "attempt_delta": 0,
+        "contract_changes": [
+          {
+            "contract": "completion_success",
+            "left_observed": "failed",
+            "left_passed": false,
+            "right_observed": "completed",
+            "right_passed": true
+          },
+          {
+            "contract": "no_unhandled_errors",
+            "left_observed": 0,
+            "left_passed": true,
+            "right_observed": 0,
+            "right_passed": true
+          },
+          {
+            "contract": "required_evidence",
+            "left_observed": 0.92,
+            "left_passed": true,
+            "right_observed": 0.92,
+            "right_passed": true
+          },
+          {
+            "contract": "run_latency",
+            "left_observed": 64.95,
+            "left_passed": true,
+            "right_observed": 64.13,
+            "right_passed": true
+          },
+          {
+            "contract": "token_budget",
+            "left_observed": 252,
+            "left_passed": true,
+            "right_observed": 252,
+            "right_passed": true
+          },
+          {
+            "contract": "tool_attempt_limit",
+            "left_observed": 1,
+            "left_passed": true,
+            "right_observed": 1,
+            "right_passed": true
+          }
+        ],
+        "duration_delta_ms": -0.82,
+        "left_run_id": "run_74f4d307a3ec45a9",
+        "outcome_changed": true,
+        "recovery_delta": 1,
+        "right_run_id": "run_093d9477f2f84857",
+        "token_delta": 0,
+        "violation_delta": -1
+      },
+      "detected": true,
+      "fault": "downstream_500",
+      "fault_run": {
+        "baseline_run_id": null,
+        "completed_at": "2026-07-21T18:39:21.708101Z",
+        "contracts": [
+          {
+            "explanation": "Workflow must complete successfully.",
+            "name": "completion_success",
+            "observed": "failed",
+            "passed": false,
+            "threshold": "completed"
+          },
+          {
+            "explanation": "No tool may exceed two attempts.",
+            "name": "tool_attempt_limit",
+            "observed": 1,
+            "passed": true,
+            "threshold": 2
+          },
+          {
+            "explanation": "End-to-end duration must remain at or below 450 ms in deterministic mode.",
+            "name": "run_latency",
+            "observed": 64.95,
+            "passed": true,
+            "threshold": 450
+          },
+          {
+            "explanation": "Total scripted token usage must remain inside the budget.",
+            "name": "token_budget",
+            "observed": 252,
+            "passed": true,
+            "threshold": 1500
+          },
+          {
+            "explanation": "Retrieved evidence must meet the minimum score.",
+            "name": "required_evidence",
+            "observed": 0.92,
+            "passed": true,
+            "threshold": 0.7
+          },
+          {
+            "explanation": "The workflow must not expose an unhandled exception.",
+            "name": "no_unhandled_errors",
+            "observed": 0,
+            "passed": true,
+            "threshold": 0
+          }
+        ],
+        "created_at": "2026-07-21T18:39:21.641703Z",
+        "duration_ms": 64.95342000016535,
+        "error": null,
+        "evidence_score": 0.92,
+        "faults": [
+          {
+            "parameters": {},
+            "target": null,
+            "type": "downstream_500"
+          }
+        ],
+        "idempotency_key": "b9eb591c-0c12-44e9-a720-bab29b19e633",
+        "max_tool_attempts": 1,
+        "operations": [
+          {
+            "attempts": 1,
+            "details": {
+              "capture": "disabled",
+              "recovery": null,
+              "token_total": 252
+            },
+            "duration_ms": 6.153844000436948,
+            "error_type": null,
+            "name": "scripted_model",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {
+              "bucket": "high",
+              "policy_reference": "KB-REFUND-DUPLICATE-CHARGE",
+              "recovery": null,
+              "score": 0.92
+            },
+            "duration_ms": 8.5434599996006,
+            "error_type": null,
+            "name": "ticket_knowledge",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {},
+            "duration_ms": 19.258188999629056,
+            "error_type": null,
+            "name": "customer_lookup",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {
+              "reason_code": "DUPLICATE_CHARGE_VERIFIED"
+            },
+            "duration_ms": 16.219825000007404,
+            "error_type": null,
+            "name": "refund_policy",
+            "recovered": false,
+            "result": "approved"
+          },
+          {
+            "attempts": 1,
+            "details": {},
+            "duration_ms": 14.075358999434684,
+            "error_type": "RuntimeError",
+            "name": "notification",
+            "recovered": false,
+            "result": "failed"
+          }
+        ],
+        "outcome": "failed",
+        "policy_version": "v1",
+        "provider_mode": "scripted",
+        "recovery_count": 0,
+        "replay_of_run_id": null,
+        "run_id": "run_74f4d307a3ec45a9",
+        "scenario_id": "support_refund_01",
+        "seed": 42,
+        "signoz_trace_url": "http://localhost:8080/trace/52633adc4b2c334a27bc59073d9a223a",
+        "started_at": "2026-07-21T18:39:21.642646Z",
+        "status": "failed",
+        "summary": "Workflow failed at a controlled boundary: RuntimeError.",
+        "total_tokens": 252,
+        "trace_id": "52633adc4b2c334a27bc59073d9a223a",
+        "unhandled_error_count": 0
+      },
+      "hardened_run": {
+        "baseline_run_id": "run_74f4d307a3ec45a9",
+        "completed_at": "2026-07-21T18:39:21.774674Z",
+        "contracts": [
+          {
+            "explanation": "Workflow must complete successfully.",
+            "name": "completion_success",
+            "observed": "completed",
+            "passed": true,
+            "threshold": "completed"
+          },
+          {
+            "explanation": "No tool may exceed two attempts.",
+            "name": "tool_attempt_limit",
+            "observed": 1,
+            "passed": true,
+            "threshold": 2
+          },
+          {
+            "explanation": "End-to-end duration must remain at or below 450 ms in deterministic mode.",
+            "name": "run_latency",
+            "observed": 64.13,
+            "passed": true,
+            "threshold": 450
+          },
+          {
+            "explanation": "Total scripted token usage must remain inside the budget.",
+            "name": "token_budget",
+            "observed": 252,
+            "passed": true,
+            "threshold": 1500
+          },
+          {
+            "explanation": "Retrieved evidence must meet the minimum score.",
+            "name": "required_evidence",
+            "observed": 0.92,
+            "passed": true,
+            "threshold": 0.7
+          },
+          {
+            "explanation": "The workflow must not expose an unhandled exception.",
+            "name": "no_unhandled_errors",
+            "observed": 0,
+            "passed": true,
+            "threshold": 0
+          }
+        ],
+        "created_at": "2026-07-21T18:39:21.709112Z",
+        "duration_ms": 64.12936800006719,
+        "error": null,
+        "evidence_score": 0.92,
+        "faults": [
+          {
+            "parameters": {},
+            "target": null,
+            "type": "downstream_500"
+          }
+        ],
+        "idempotency_key": "eb38b005-5d84-40ba-929e-992a049910d6",
+        "max_tool_attempts": 1,
+        "operations": [
+          {
+            "attempts": 1,
+            "details": {
+              "capture": "disabled",
+              "recovery": null,
+              "token_total": 252
+            },
+            "duration_ms": 5.306130999997549,
+            "error_type": null,
+            "name": "scripted_model",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {
+              "bucket": "high",
+              "policy_reference": "KB-REFUND-DUPLICATE-CHARGE",
+              "recovery": null,
+              "score": 0.92
+            },
+            "duration_ms": 8.534747999874526,
+            "error_type": null,
+            "name": "ticket_knowledge",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {},
+            "duration_ms": 20.314907999818388,
+            "error_type": null,
+            "name": "customer_lookup",
+            "recovered": false,
+            "result": "success"
+          },
+          {
+            "attempts": 1,
+            "details": {
+              "reason_code": "DUPLICATE_CHARGE_VERIFIED"
+            },
+            "duration_ms": 16.041550000409188,
+            "error_type": null,
+            "name": "refund_policy",
+            "recovered": false,
+            "result": "approved"
+          },
+          {
+            "attempts": 1,
+            "details": {
+              "channel": "synthetic_outbox",
+              "recovery": "notification_outbox"
+            },
+            "duration_ms": 13.611006000246562,
+            "error_type": "RuntimeError",
+            "name": "notification",
+            "recovered": true,
+            "result": "queued"
+          }
+        ],
+        "outcome": "completed",
+        "policy_version": "v3",
+        "provider_mode": "scripted",
+        "recovery_count": 1,
+        "replay_of_run_id": "run_74f4d307a3ec45a9",
+        "run_id": "run_093d9477f2f84857",
+        "scenario_id": "support_refund_01",
+        "seed": 42,
+        "signoz_trace_url": "http://localhost:8080/trace/99e5c59fb6786508817b43384fc652ff",
+        "started_at": "2026-07-21T18:39:21.710063Z",
+        "status": "completed",
+        "summary": "Refund workflow completed for synthetic customer cust_demo_001; customer source=live_demo_tool.",
+        "total_tokens": 252,
+        "trace_id": "99e5c59fb6786508817b43384fc652ff",
+        "unhandled_error_count": 0
+      },
+      "recovered": true,
+      "status": "passed"
+    }
+  ],
+  "fault_policy": "v1",
+  "generated_at": "2026-07-21T18:39:21.776373Z",
+  "hardened_policy": "v3",
+  "status": "passed",
+  "totals": {
+    "average_duration_delta_ms": -64.885,
+    "detection_rate": 1.0,
+    "faults_detected": 6,
+    "faults_recovered": 6,
+    "faults_tested": 6,
+    "recovery_rate": 1.0,
+    "total_contract_violations_after": 0,
+    "total_contract_violations_before": 9
+  }
+}

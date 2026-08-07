@@ -1,0 +1,54 @@
+{
+  "attempt_delta": -2,
+  "contract_changes": [
+    {
+      "contract": "completion_success",
+      "left_observed": "failed",
+      "left_passed": false,
+      "right_observed": "completed",
+      "right_passed": true
+    },
+    {
+      "contract": "no_unhandled_errors",
+      "left_observed": 0,
+      "left_passed": true,
+      "right_observed": 0,
+      "right_passed": true
+    },
+    {
+      "contract": "required_evidence",
+      "left_observed": 0.92,
+      "left_passed": true,
+      "right_observed": 0.92,
+      "right_passed": true
+    },
+    {
+      "contract": "run_latency",
+      "left_observed": 624.42,
+      "left_passed": false,
+      "right_observed": 246.03,
+      "right_passed": true
+    },
+    {
+      "contract": "token_budget",
+      "left_observed": 252,
+      "left_passed": true,
+      "right_observed": 252,
+      "right_passed": true
+    },
+    {
+      "contract": "tool_attempt_limit",
+      "left_observed": 3,
+      "left_passed": false,
+      "right_observed": 1,
+      "right_passed": true
+    }
+  ],
+  "duration_delta_ms": -378.39,
+  "left_run_id": "run_2e613958547f4f70",
+  "outcome_changed": true,
+  "recovery_delta": 1,
+  "right_run_id": "run_f7a1cf226e7840a2",
+  "token_delta": 0,
+  "violation_delta": -3
+}

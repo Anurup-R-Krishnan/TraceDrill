@@ -1,0 +1,13 @@
+{
+  "files": {},
+  "generated_at": "2026-07-21T18:39:25.506545+00:00",
+  "missing_screenshots": [
+    "signoz-alert",
+    "signoz-dashboard",
+    "signoz-trace",
+    "tracedrill-workbench"
+  ],
+  "recording_present": false,
+  "schema_version": "1.0",
+  "status": "incomplete"
+}

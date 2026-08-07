@@ -1,0 +1,50 @@
+name: Live SigNoz Certification
+
+on:
+  workflow_dispatch:
+    inputs:
+      require_alert_history:
+        description: Require at least one evaluated alert state
+        required: false
+        type: boolean
+        default: true
+
+jobs:
+  certify:
+    runs-on: [self-hosted, linux]
+    timeout-minutes: 30
+    env:
+      TRACEDRILL_OTEL_EXPORTER: otlp
+      TRACEDRILL_OTLP_ENDPOINT: ${{ vars.TRACEDRILL_OTLP_ENDPOINT || 'http://localhost:4318' }}
+      TRACEDRILL_SIGNOZ_URL: ${{ vars.TRACEDRILL_SIGNOZ_URL || 'http://localhost:8080' }}
+      TRACEDRILL_MCP_URL: ${{ vars.TRACEDRILL_MCP_URL || 'http://localhost:8000/mcp' }}
+      TRACEDRILL_SIGNOZ_API_KEY: ${{ secrets.TRACEDRILL_SIGNOZ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install API
+        run: python -m pip install -e 'apps/api[dev]'
+      - name: Verify Foundry and assets
+        run: |
+          ./scripts/verify-foundry.sh
+          python scripts/signoz-assets.py verify --output artifacts/signoz-verification.json
+      - name: Run live certification
+        shell: bash
+        run: |
+          extra=()
+          if [[ '${{ inputs.require_alert_history }}' == 'true' ]]; then
+            extra+=(--require-alert-history)
+          fi
+          tracedrill --otel --database .tracedrill/live-ci.db certify-signoz \
+            "${extra[@]}" \
+            --output artifacts/live-signoz-certification
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tracedrill-live-signoz-certification
+          path: |
+            artifacts/live-signoz-certification
+            artifacts/signoz-verification.json

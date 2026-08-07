@@ -1,0 +1,48 @@
+{
+  "faults_tested": 6,
+  "files": {
+    "cases/downstream_500.json": {
+      "bytes": 9294,
+      "sha256": "ba3b75a21ca2536d57626777b3cb76b4302ee5daf7271e842ea5af2bced96181"
+    },
+    "cases/malformed_tool_result.json": {
+      "bytes": 8987,
+      "sha256": "5679e6917c1a1a63d666bcae0ff6a5826d2a81235e7282bc7c7f6e7bbc757de1"
+    },
+    "cases/retrieval_corruption.json": {
+      "bytes": 9268,
+      "sha256": "60e53db29288dd9c5a76bc2068f41d8a8063319b2d3b6c6955ff84e8c7099e66"
+    },
+    "cases/retry_storm.json": {
+      "bytes": 8752,
+      "sha256": "3f1b5124585acc705c1869c8b3a20392547816e24532ed72d2a0b6f0730b6b4a"
+    },
+    "cases/token_budget_breach.json": {
+      "bytes": 9270,
+      "sha256": "4fca66b721507f65fe12dcb6a9197d0c4da5d07eee8fa2ca97baf6d531d423b2"
+    },
+    "cases/tool_timeout.json": {
+      "bytes": 8752,
+      "sha256": "1686ef0ccad1160a3e042cb66ce643f9f1a6c4d041f26c82cb302ca487e52d5d"
+    },
+    "certification.json": {
+      "bytes": 66317,
+      "sha256": "1ec56359f6189e23048ce8f0bbbc9bece56ef5263b88f69f6e110aab8d76e968"
+    },
+    "index.html": {
+      "bytes": 3481,
+      "sha256": "bdede0c4e8fb4eababafee378f529075674c14a6feea42b4aa45342a92a6b3e1"
+    },
+    "junit.xml": {
+      "bytes": 45331,
+      "sha256": "134ab20e8ec4cf49d4d578de26f173e9dbdf175a062eaf19168da74b326ee46a"
+    },
+    "results.sarif": {
+      "bytes": 1105,
+      "sha256": "7e11c413d395509b9031930d97e35f98f4138ea5d0f67e08dae5e725ce7ba46c"
+    }
+  },
+  "generated_at": "2026-07-21T18:39:21.779809+00:00",
+  "schema_version": "1.0",
+  "status": "passed"
+}
