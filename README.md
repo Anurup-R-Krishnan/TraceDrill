@@ -1,4 +1,25 @@
-# TraceDrill
+<div align="center">
+
+# ⚙️ TraceDrill
+
+### Deterministic fault injection and incident replay for tool-using agents
+
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](apps/api/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?style=for-the-badge&logo=fastapi&logoColor=white)](apps/api/)
+[![React](https://img.shields.io/badge/React-workbench-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](apps/web/)
+[![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-OTLP-425CC7?style=for-the-badge)](docs/telemetry.md)
+[![SigNoz](https://img.shields.io/badge/SigNoz-observability-EF6C00?style=for-the-badge)](docs/live-certification.md)
+[![Docker](https://img.shields.io/badge/Docker-supported-2496ED?style=for-the-badge&logo=docker&logoColor=white)](docker-compose.app.yml)
+[![License](https://img.shields.io/badge/license-Apache%202.0-D22128?style=for-the-badge)](LICENSE)
+
+<p>
+  <a href="#what-it-verifies">Contracts</a> ·
+  <a href="#quick-start">Quickstart</a> ·
+  <a href="#run-the-deterministic-certification">Certification</a> ·
+  <a href="#limitations">Boundaries</a>
+</p>
+
+</div>
 
 Deterministic fault injection and incident replay for tool-using agents.
 
