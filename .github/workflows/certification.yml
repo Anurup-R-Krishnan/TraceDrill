@@ -24,7 +24,7 @@ jobs:
       - name: Certify all deterministic fault profiles
         run: tracedrill --database /tmp/tracedrill-certification.db certify --output artifacts/certification
       - name: Upload certification evidence
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tracedrill-full-fault-certification
           path: artifacts/certification
