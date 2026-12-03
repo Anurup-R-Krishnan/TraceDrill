@@ -22,7 +22,7 @@ jobs:
       - name: Run deterministic baseline-fault-replay gate
         run: tracedrill --database /tmp/tracedrill-ci.db gate --fault tool_timeout --output artifacts/tracedrill-gate
       - name: Publish JUnit evidence
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tracedrill-reliability-evidence
           path: artifacts/tracedrill-gate
